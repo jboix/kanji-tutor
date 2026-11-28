@@ -46,7 +46,6 @@ function grammarItem(level: Item['level'], card = false): Item {
       due: 5,
       stability: 1,
       difficulty: 5,
-      elapsedDays: 0,
       scheduledDays: 0,
       learningSteps: 0,
       reps: 1,

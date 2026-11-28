@@ -27,7 +27,6 @@ const card = z.object({
   due: z.number(),
   stability: z.number(),
   difficulty: z.number(),
-  elapsedDays: z.number(),
   scheduledDays: z.number(),
   learningSteps: z.number(),
   reps: z.number(),
