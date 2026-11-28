@@ -209,7 +209,6 @@ export async function track(
         due: NOW + (options.dueIn ?? 0),
         stability: 1,
         difficulty: 5,
-        elapsedDays: 0,
         scheduledDays: 0,
         learningSteps: 0,
         reps: 0,

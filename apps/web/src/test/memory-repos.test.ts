@@ -10,7 +10,6 @@ describe('memory repos', () => {
       due,
       stability: 1,
       difficulty: 1,
-      elapsedDays: 0,
       scheduledDays: 0,
       learningSteps: 0,
       reps: 0,

@@ -15,7 +15,6 @@ const item: Item = {
     due: 10,
     stability: 1,
     difficulty: 5,
-    elapsedDays: 0,
     scheduledDays: 1,
     learningSteps: 0,
     reps: 1,
@@ -170,6 +169,15 @@ describe('backup (K7)', () => {
     await importBackup(fresh, old.backup);
     expect(await createDexieRepos(fresh).items.get('word:1358280')).toEqual(item);
     await fresh.delete();
+  });
+
+  it('reads a file whose cards still carry the elapsed days, and drops them', async () => {
+    const backup = JSON.parse(JSON.stringify(await exportBackup(db)));
+    for (const saved of backup.data.items) saved.card.elapsedDays = 3;
+    const old = parseBackup(backup);
+    expect(old.ok).toBe(true);
+    if (!old.ok) return;
+    expect(old.backup.data.items[0]?.card).toEqual(item.card);
   });
 
   it('imports the captures of a file made before scanned lessons as lessons of one page', async () => {

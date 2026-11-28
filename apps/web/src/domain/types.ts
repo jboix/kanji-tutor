@@ -64,7 +64,6 @@ export interface CardState {
   due: number;
   stability: number;
   difficulty: number;
-  elapsedDays: number;
   scheduledDays: number;
   learningSteps: number;
   reps: number;
