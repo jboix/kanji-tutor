@@ -48,10 +48,12 @@ jobs:
         with:
           bun-version-file: '.tool-versions'
 
+      # semantic-release 26 refuses to start on a Node older than 26.13, and Bun does not pass
+      # for one: it reports an earlier 26.
       - name: Setup Node (semantic-release runs on Node)
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Install dependencies
         env:
