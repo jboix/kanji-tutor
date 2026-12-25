@@ -1,0 +1,56 @@
+name: Regenerate
+
+# Dependabot changes only the manifests and the lockfile. A new version of Biome can rename or move
+# options, and leaves `biome.json` on the schema of the version before.
+#
+# This workflow runs `biome migrate` on Dependabot's branch and keeps `biome.json` as an artifact.
+# It runs the updated dependencies, so it holds no secret and cannot push. The Commit regenerated
+# files workflow (regen-commit.yml) takes the artifact from here and commits it.
+on:
+  push:
+    branches:
+      - 'dependabot/bun/**'
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regenerate:
+    # Only Dependabot's own pushes. The regen bot's commit lands on the same branch, and its file
+    # is current by construction.
+    if: github.event.sender.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: '.tool-versions'
+
+      - name: Install dependencies
+        env:
+          CI: true
+          HUSKY: '0'
+        run: bun install --frozen-lockfile
+
+      - name: Migrate the Biome config
+        run: bunx biome migrate --write
+
+      # Changed or not: the commit job compares it itself.
+      - name: Keep the file
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: regenerated
+          path: biome.json
+          if-no-files-found: error
+          retention-days: 1
