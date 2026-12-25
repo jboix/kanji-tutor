@@ -37,13 +37,7 @@ export type ItemId = `${ItemKind}:${string}`;
 
 /** Where an item came from (K5). */
 export type SourceKind =
-  | 'textbook'
-  | 'capture'
-  | 'manual'
-  | 'import'
-  | 'compose'
-  | 'session'
-  | 'scan';
+  'textbook' | 'capture' | 'manual' | 'import' | 'compose' | 'session' | 'scan';
 
 export interface Source {
   kind: SourceKind;
@@ -255,12 +249,7 @@ export interface UnitProgress {
 
 /** Error categories for a wrong or near-miss reading (R5). */
 export type ErrorType =
-  | 'wrong-kanji'
-  | 'long-vowel'
-  | 'sokuon'
-  | 'rendaku'
-  | 'kana-variant'
-  | 'other';
+  'wrong-kanji' | 'long-vowel' | 'sokuon' | 'rendaku' | 'kana-variant' | 'other';
 
 /** Outcome of grading one answer. `kana-variant` answers are `correct` with that error type noted. */
 export type Verdict = 'correct' | 'near-miss' | 'wrong';

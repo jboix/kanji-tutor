@@ -34,8 +34,7 @@ export interface AiError {
  * language after one retry: show it, marked, rather than as normal.
  */
 export type Result<T> =
-  | { ok: true; value: T; cached: boolean; offLanguage?: true }
-  | { ok: false; error: AiError };
+  { ok: true; value: T; cached: boolean; offLanguage?: true } | { ok: false; error: AiError };
 
 /** Which model a task runs on (A12): the cheap fast model or the tool-using teacher model. */
 export type ModelTier = 'fast' | 'teacher';

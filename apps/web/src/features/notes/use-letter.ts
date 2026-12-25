@@ -7,8 +7,7 @@ import { plainLetter } from './notes-copy.ts';
 
 /** Why the plain letter is shown instead of the AI one. */
 export type PlainReason =
-  | { kind: 'error'; error: AiError }
-  | { kind: 'ungrounded'; claims: string[] };
+  { kind: 'error'; error: AiError } | { kind: 'ungrounded'; claims: string[] };
 
 /**
  * The weekly letter: the plain version of the real stats, or the tutor's wording of them once

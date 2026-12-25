@@ -167,13 +167,7 @@ export function conjugateVerb(dict: string, cls: Conjugation, form: VerbForm): s
 
 /** The forms an い-adjective has in drills. */
 export type AdjectiveForm =
-  | 'desu'
-  | 'katta'
-  | 'kattaDesu'
-  | 'kunai'
-  | 'kunaiDesu'
-  | 'kunakatta'
-  | 'kute';
+  'desu' | 'katta' | 'kattaDesu' | 'kunai' | 'kunaiDesu' | 'kunakatta' | 'kute';
 
 const ADJECTIVE: Readonly<Record<AdjectiveForm, Inflection>> = {
   desu: 'polite',

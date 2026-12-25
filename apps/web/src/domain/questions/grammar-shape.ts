@@ -11,16 +11,7 @@ import { type Conjugation, classOfForm, inflect } from './conjugate.ts';
 
 /** What the text before a form ends in: a te-form, a past, a stem, a dictionary form… */
 export type Attach =
-  | 'te'
-  | 'ta'
-  | 'stem'
-  | 'dict'
-  | 'nai'
-  | 'naistem'
-  | 'plain'
-  | 'noun'
-  | 'adj'
-  | 'adjstem';
+  'te' | 'ta' | 'stem' | 'dict' | 'nai' | 'naistem' | 'plain' | 'noun' | 'adj' | 'adjstem';
 
 /** Text left outside the blank, before it: the blank holds the core alone. */
 export type Lead = '' | 'て' | 'た' | 'を' | 'が';

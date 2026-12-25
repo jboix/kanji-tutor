@@ -2,8 +2,7 @@ import type { Token } from '../domain/types.ts';
 
 /** A run of sentence text: either a token (by index) or untokenised text between tokens. */
 export type SentencePart =
-  | { kind: 'token'; index: number }
-  | { kind: 'text'; text: string; start: number };
+  { kind: 'token'; index: number } | { kind: 'text'; text: string; start: number };
 
 /** Splits the sentence into token and gap parts in text order, using each token's `start`. */
 export function sentenceParts(text: string, tokens: readonly Token[]): SentencePart[] {

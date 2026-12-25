@@ -105,12 +105,7 @@ export interface ScanItem {
 
 /** The kinds of handout question the tutor tells apart. */
 export type QuestionType =
-  | 'choose-form'
-  | 'particle'
-  | 'reading'
-  | 'write-kanji'
-  | 'reorder'
-  | 'free';
+  'choose-form' | 'particle' | 'reading' | 'write-kanji' | 'reorder' | 'free';
 
 export const QUESTION_TYPES: readonly QuestionType[] = [
   'choose-form',

@@ -6,6 +6,10 @@ import { afterEach, vi } from 'vitest';
 // jsdom's Blob loses its methods through fake-indexeddb's structuredClone; Node's survives it.
 globalThis.Blob = NodeBlob as unknown as typeof Blob;
 
+// jsdom takes only the mouse as an active pointer and throws for the ids of simulated fingers. A
+// browser captures a finger that is down, so capture succeeds here and does nothing.
+Element.prototype.setPointerCapture = () => undefined;
+
 // findBy waits up to 5 s rather than 1 s: lazy chunks load cold in each test file.
 configure({ asyncUtilTimeout: 5000 });
 

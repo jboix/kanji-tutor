@@ -281,9 +281,4 @@ export interface DialogueDrill {
 }
 
 export type Drill =
-  | LookalikeDrill
-  | ReadingsDrill
-  | FamilyDrill
-  | ClozeDrill
-  | DialogueDrill
-  | ExerciseDrill;
+  LookalikeDrill | ReadingsDrill | FamilyDrill | ClozeDrill | DialogueDrill | ExerciseDrill;

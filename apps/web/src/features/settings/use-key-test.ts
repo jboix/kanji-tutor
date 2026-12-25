@@ -5,9 +5,7 @@ import type { Translate } from '../../ui/i18n/types.ts';
 import { testKeyMessage, thrownMessage } from './key-messages.ts';
 
 export type KeyTestState =
-  | { status: 'idle' }
-  | { status: 'running' }
-  | { status: 'done'; ok: boolean; message: string };
+  { status: 'idle' } | { status: 'running' } | { status: 'done'; ok: boolean; message: string };
 
 async function runTest(key: string, model: string, t: Translate): Promise<KeyTestState> {
   try {
