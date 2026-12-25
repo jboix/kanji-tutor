@@ -17,8 +17,7 @@ import type { ReadProblem } from './scan-copy.ts';
 
 /** A page picked on the import screen: a photo, or pasted text. */
 export type ImportPage =
-  | { id: string; kind: 'photo'; file: Blob }
-  | { id: string; kind: 'text'; text: string };
+  { id: string; kind: 'photo'; file: Blob } | { id: string; kind: 'text'; text: string };
 
 /** Non-empty trimmed lines of pasted text. */
 export function cleanLines(text: string): string[] {

@@ -6,12 +6,7 @@
 import type { LearnerLevel } from '../types.ts';
 
 export type GuideId =
-  | 'verb-groups'
-  | 'te-form'
-  | 'plain-polite'
-  | 'adjectives'
-  | 'conjugation'
-  | 'keigo';
+  'verb-groups' | 'te-form' | 'plain-polite' | 'adjectives' | 'conjugation' | 'keigo';
 
 export interface Guide {
   id: GuideId;

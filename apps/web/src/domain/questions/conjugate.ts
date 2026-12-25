@@ -6,17 +6,7 @@
 
 /** How a dictionary form conjugates. */
 export type Conjugation =
-  | 'v1'
-  | 'v5'
-  | 'v5k-s'
-  | 'v5aru'
-  | 'v5r-i'
-  | 'vs'
-  | 'vk'
-  | 'adj-i'
-  | 'adj-ix'
-  | 'nai'
-  | 'copula';
+  'v1' | 'v5' | 'v5k-s' | 'v5aru' | 'v5r-i' | 'vs' | 'vk' | 'adj-i' | 'adj-ix' | 'nai' | 'copula';
 
 /** The forms a blank may hold. Polite forms of adjectives and the copula take です. */
 export type Inflection =
