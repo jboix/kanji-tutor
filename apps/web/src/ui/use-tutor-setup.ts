@@ -34,12 +34,12 @@ export function useTutorSetup(): TutorSetup | undefined {
 
 /** "gemini-3.5-flash-lite" → "Gemini 3.5 Flash-Lite"; any other id as it is. */
 export function modelName(modelId: string): string {
-  const match = /^gemini-([\d.]+)-(.+)$/.exec(modelId);
+  const match = /^gemini-(?:([\d.]+)-)?(.+)$/.exec(modelId);
   if (!match) return modelId;
   const [, version, rest = ''] = match;
   const tier = rest
     .split('-')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join('-');
-  return `Gemini ${version} ${tier}`;
+  return version ? `Gemini ${version} ${tier}` : `Gemini ${tier}`;
 }

@@ -34,7 +34,11 @@ export const settings = {
   fastModel: 'Modèle rapide',
   fastHint: 'Explications courantes, photos et voix. « Tester la clé » vérifie celui-ci.',
   teacherModel: 'Modèle professeur',
-  teacherHint: 'Explications qui vérifient d’abord ce que vous savez. Par défaut {model}.',
+  teacherHint: 'Explications qui vérifient d’abord ce que vous savez.',
+  teacherSame: 'Identique au modèle rapide',
+  modelOther: 'Autre modèle…',
+  modelIdOf: '{label} : identifiant',
+  modelPaid: 'Nécessite une clé payante.',
   priceUnknown: 'Inconnu de la page des coûts : les estimations utilisent le prix de Flash-Lite.',
   price: 'Environ {input} en entrée et {output} en sortie par million de jetons.',
   priceChange:

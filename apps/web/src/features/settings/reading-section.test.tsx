@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createMemoryRepos } from '../../test/memory-repos.ts';
@@ -101,30 +101,39 @@ describe('Reading settings', () => {
 
   it('picks a listed fast model or takes any ID (N3, A12)', async () => {
     const repos = setup('tutor');
-    const field = await screen.findByLabelText('Fast model');
-    const fast = field.closest('div[class]')?.parentElement as HTMLElement;
-    await userEvent.click(within(fast).getByRole('button', { name: 'gemini-3.1-flash-lite' }));
-    expect((await repos.settings.get()).modelId).toBe('gemini-3.1-flash-lite');
+    const list = await screen.findByLabelText('Fast model');
+    expect(screen.queryByLabelText('Fast model: ID')).toBeNull();
+    await userEvent.selectOptions(list, 'Gemini 4 Carbon');
+    expect((await repos.settings.get()).modelId).toBe('gemini-4-carbon');
+    expect(await screen.findByText(/\$4\.00 in and \$20\.00 out.*Needs a paid key/)).toBeTruthy();
+    await userEvent.selectOptions(list, 'Other model…');
+    const field = screen.getByLabelText('Fast model: ID');
     await userEvent.clear(field);
     await userEvent.type(field, 'gemini-3.7-flash');
-    await userEvent.click(within(fast).getByRole('button', { name: 'Use' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Use' }));
     expect((await repos.settings.get()).modelId).toBe('gemini-3.7-flash');
-    expect(screen.getByText(/estimates use the Flash-Lite price/)).toBeTruthy();
+    expect(await screen.findByText(/estimates use the Flash-Lite price/)).toBeTruthy();
   });
 
-  it('sets the teacher model apart, with its dated price (A12)', async () => {
+  it('keeps the teacher on the fast model until unchecked, then sets it apart (A12)', async () => {
     // The launch price ends with 2026: only the date is pinned, so the timers still run.
     vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2026-11-01T09:00:00Z') });
     const repos = setup('tutor');
-    const field = await screen.findByLabelText('Teacher model');
-    expect(field).toHaveProperty('value', 'gemini-3.5-flash-lite');
-    const teacher = field.closest('div[class]')?.parentElement as HTMLElement;
-    await userEvent.click(within(teacher).getByRole('button', { name: 'gemini-3.8-flash' }));
+    const same = await screen.findByRole('checkbox', { name: 'Same as the fast model' });
+    expect(same).toHaveProperty('checked', true);
+    expect(screen.queryByLabelText('Teacher model')).toBeNull();
+    await userEvent.click(same);
+    const list = await screen.findByLabelText('Teacher model');
+    expect(list).toHaveProperty('value', 'gemini-3.5-flash-lite');
+    await userEvent.selectOptions(list, 'Gemini 3.8 Flash');
     const settings = await repos.settings.get();
     expect([settings.teacherModelId, settings.modelId]).toEqual([
       'gemini-3.8-flash',
       'gemini-3.5-flash-lite',
     ]);
-    expect(within(teacher).getByText(/then \$1\.50 and \$7\.50/)).toBeTruthy();
+    expect(await screen.findByText(/then \$1\.50 and \$7\.50/)).toBeTruthy();
+    await userEvent.click(same);
+    await waitFor(() => expect(screen.queryByLabelText('Teacher model')).toBeNull());
+    expect((await repos.settings.get()).teacherModelId).toBeFalsy();
   });
 });

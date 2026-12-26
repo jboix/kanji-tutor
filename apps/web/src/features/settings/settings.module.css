@@ -86,6 +86,23 @@
   font-size: 14px;
 }
 
+/* A native list: the phone shows its own picker. In a column, so it must not grow. */
+.select {
+  composes: input;
+  flex: none;
+  width: 100%;
+  padding-right: 44px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+    linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+  background-position:
+    right 24px center,
+    right 18px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
 /* Lesson tags mix Latin and kanji, so the whole field uses Klee One (N7). */
 .jaInput {
   composes: input;
@@ -97,7 +114,8 @@
   color: var(--ink-faint);
 }
 
-.input:focus-visible {
+.input:focus-visible,
+.select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

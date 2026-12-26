@@ -4,9 +4,6 @@ import type { Settings } from './types.ts';
 /** Fast default model; the user can change it in Settings. */
 export const DEFAULT_MODEL_ID = 'gemini-3.5-flash-lite';
 
-/** Teacher default model; a separate setting, e.g. for `gemini-3.8-flash`. */
-export const DEFAULT_TEACHER_MODEL_ID = 'gemini-3.5-flash-lite';
-
 /** The earlier fast default; stored settings still holding it move to the new default. */
 const RETIRED_DEFAULT_MODEL_ID = 'gemini-2.5-flash-lite';
 
@@ -27,9 +24,9 @@ export function migrateSettings(settings: Settings): Settings {
   return { ...settings, modelId: DEFAULT_MODEL_ID };
 }
 
-/** The teacher model in use (A12). */
-export function teacherModelOf(settings: Pick<Settings, 'teacherModelId'>): string {
-  return settings.teacherModelId?.trim() || DEFAULT_TEACHER_MODEL_ID;
+/** The teacher model in use (A12): its own, else the fast one. */
+export function teacherModelOf(settings: Pick<Settings, 'modelId' | 'teacherModelId'>): string {
+  return settings.teacherModelId?.trim() || settings.modelId;
 }
 
 /**

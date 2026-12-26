@@ -56,7 +56,12 @@ async function keyStep(page: Page, calls: () => number) {
   await expect(page.getByText('Key saved.')).toBeVisible();
   expect(calls()).toBe(1);
   await page.getByText('Advanced: models').click();
+  const same = page.getByRole('checkbox', { name: 'Same as the fast model' });
+  await expect(same).toBeChecked();
+  await same.click();
   await expect(page.getByLabel('Teacher model')).toHaveValue('gemini-3.5-flash-lite');
+  await same.click();
+  await expect(same).toBeChecked();
   await nextStep(page, 'How sessions feel');
   await nextStep(page, 'Your choices');
 }

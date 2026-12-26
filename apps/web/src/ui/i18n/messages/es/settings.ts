@@ -33,7 +33,11 @@ export const settings = {
   fastModel: 'Modelo rápido',
   fastHint: 'Explicaciones del día a día, fotos y voz. «Probar clave» comprueba este.',
   teacherModel: 'Modelo profesor',
-  teacherHint: 'Explicaciones que primero comprueban lo que sabes. Por defecto {model}.',
+  teacherHint: 'Explicaciones que primero comprueban lo que sabes.',
+  teacherSame: 'Igual que el modelo rápido',
+  modelOther: 'Otro modelo…',
+  modelIdOf: '{label}: ID',
+  modelPaid: 'Necesita una clave de pago.',
   priceUnknown:
     'Desconocido para la página de costes: las estimaciones usan el precio de Flash-Lite.',
   price: 'Unos {input} de entrada y {output} de salida por millón de tokens.',

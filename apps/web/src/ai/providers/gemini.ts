@@ -8,7 +8,14 @@ import type {
 } from '@google/genai';
 import { limited, type RateLimiter, sharedLimiter } from '../limiter.ts';
 import { runToolLoop, type ToolSession, type Turn } from '../tools/loop.ts';
-import type { AiProvider, AiRequest, AiResponse, ToolCall, ToolResult } from '../types.ts';
+import type {
+  AiProvider,
+  AiRequest,
+  AiResponse,
+  ThinkingLevel,
+  ToolCall,
+  ToolResult,
+} from '../types.ts';
 
 /** The slice of a `generateContent` response the provider reads. */
 interface GenAiResponse {
@@ -77,6 +84,12 @@ export function isLegacyModel(model: string): boolean {
   return /^gemini-[12](\.|-)/.test(model);
 }
 
+/** Gemini 3.8 Flash and the numbered Gemini 4 models refuse "minimal": "low" is their least. */
+function thinkingLevelOf(model: string, level: ThinkingLevel): SdkThinkingLevel {
+  const least = level === 'minimal' && /^gemini-(3\.8|4)-/.test(model) ? 'low' : level;
+  return least.toUpperCase() as SdkThinkingLevel;
+}
+
 /** The first user turn: prompt text plus inline media. */
 export function userContent(request: AiRequest): Content {
   const media = (request.media ?? []).map((item) => ({
@@ -88,7 +101,7 @@ export function userContent(request: AiRequest): Content {
 function modelConfig(request: AiRequest, allowTools: boolean): GenerateContentConfig {
   if (isLegacyModel(request.model)) return {};
   const thinking = request.thinking
-    ? { thinkingConfig: { thinkingLevel: request.thinking.toUpperCase() as SdkThinkingLevel } }
+    ? { thinkingConfig: { thinkingLevel: thinkingLevelOf(request.model, request.thinking) } }
     : {};
   if (!request.tools) return thinking;
   const functionDeclarations = request.tools.declarations.map((tool) => ({
@@ -106,7 +119,7 @@ function modelConfig(request: AiRequest, allowTools: boolean): GenerateContentCo
 
 /**
  * The `generateContent` parameters for one turn (exported for tests). No temperature, top-p or
- * top-k: Google advises leaving them unset for Gemini 3.x.
+ * top-k: Google advises leaving them unset from Gemini 3.x on.
  */
 export function toParams(
   request: AiRequest,

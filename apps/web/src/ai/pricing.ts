@@ -22,6 +22,10 @@ const FLASH_3_8: readonly PricePeriod[] = [
  * Update by hand from ai.google.dev/gemini-api/docs/pricing.
  */
 export const PRICES: Readonly<Record<string, readonly PricePeriod[]>> = {
+  'gemini-4-carbon': [{ input: 4, output: 20, cachedInput: 0.2 }],
+  'gemini-4-neon': [{ input: 3, output: 15, cachedInput: 0.15 }],
+  'gemini-4-hydrogen': [{ input: 1.5, output: 7.5, cachedInput: 0.075 }],
+  'gemini-helium': [{ input: 1.5, output: 7.5, cachedInput: 0.075 }],
   'gemini-3.5-flash-lite': [{ input: 0.3, output: 2.5, cachedInput: 0.03 }],
   'gemini-3.1-flash-lite': [{ input: 0.25, output: 1.5, cachedInput: 0.025 }],
   'gemini-3.6-flash': FLASH_3_8,
@@ -30,13 +34,20 @@ export const PRICES: Readonly<Record<string, readonly PricePeriod[]>> = {
   'gemini-2.5-flash': [{ input: 0.3, output: 2.5, cachedInput: 0.03 }],
 };
 
-/** Models offered as chips in Settings; any other id can be typed. */
+/** Models listed in Settings; any other id can be typed. */
 export const MODEL_CHOICES: readonly string[] = [
   'gemini-3.5-flash-lite',
   'gemini-3.1-flash-lite',
   'gemini-3.6-flash',
   'gemini-3.8-flash',
+  'gemini-helium',
+  'gemini-4-hydrogen',
+  'gemini-4-neon',
+  'gemini-4-carbon',
 ];
+
+/** Listed models a free Gemini key cannot call. */
+export const PAID_ONLY_MODELS: readonly string[] = ['gemini-4-neon', 'gemini-4-carbon'];
 
 /** Unknown models are estimated at the fast default's price. */
 const FALLBACK: ModelPrice = { input: 0.3, output: 2.5, cachedInput: 0.03 };

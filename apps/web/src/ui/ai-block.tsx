@@ -8,7 +8,7 @@
  */
 import { type ReactNode, useEffect, useState } from 'react';
 import type { CheckedReading } from '../ai/types.ts';
-import { DEFAULT_MODEL_ID, DEFAULT_TEACHER_MODEL_ID } from '../domain/defaults.ts';
+import { DEFAULT_MODEL_ID, teacherModelOf } from '../domain/defaults.ts';
 import styles from './ai-block.module.css';
 import { AiSeal } from './ai-seal.tsx';
 import { ChipRow } from './chip.tsx';
@@ -23,24 +23,23 @@ export type AiTier = 'teacher' | 'fast';
 
 /** "gemini-3.5-flash-lite" → "Flash-Lite 3.5"; an unknown id stays as it is. */
 export function modelShortName(id: string): string {
-  const match = /^gemini-([\d.]+)-(.+?)(?:-preview.*)?$/.exec(id);
+  const match = /^gemini-(?:([\d.]+)-)?(.+?)(?:-preview.*)?$/.exec(id);
   if (!match) return id;
   const name = (match[2] ?? '')
     .split('-')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('-');
-  return `${name} ${match[1]}`;
+  return match[1] ? `${name} ${match[1]}` : name;
 }
 
 /** The short name of the model a tier runs on, from Settings. */
 function useModelName(tier: AiTier): string {
   const { repos } = useServices();
-  const fallback = tier === 'teacher' ? DEFAULT_TEACHER_MODEL_ID : DEFAULT_MODEL_ID;
-  const [id, setId] = useState(fallback);
+  const [id, setId] = useState(DEFAULT_MODEL_ID);
   useEffect(() => {
     let live = true;
     repos.settings.get().then(
-      (s) => live && setId((tier === 'teacher' ? s.teacherModelId : undefined) ?? s.modelId),
+      (s) => live && setId(tier === 'teacher' ? teacherModelOf(s) : s.modelId),
       () => undefined,
     );
     return () => {

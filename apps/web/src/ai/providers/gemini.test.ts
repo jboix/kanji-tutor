@@ -150,6 +150,15 @@ describe('thinking and tools (A12, A10)', () => {
     expect(config?.thinkingConfig).not.toHaveProperty('thinkingBudget');
   });
 
+  it('raises minimal thinking to low for the models that refuse it', () => {
+    const levelFor = (model: string) =>
+      toParams({ ...REQUEST, model, thinking: 'minimal' }).config?.thinkingConfig?.thinkingLevel;
+    for (const model of ['gemini-3.8-flash', 'gemini-4-carbon', 'gemini-4-hydrogen'])
+      expect(levelFor(model)).toBe('LOW');
+    for (const model of ['gemini-3.5-flash-lite', 'gemini-helium'])
+      expect(levelFor(model)).toBe('MINIMAL');
+  });
+
   it('sends no thinking config or tools to a legacy 2.x model', () => {
     const config = toParams({
       ...REQUEST,

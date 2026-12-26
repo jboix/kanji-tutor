@@ -39,7 +39,7 @@ export type Result<T> =
 /** Which model a task runs on (A12): the cheap fast model or the tool-using teacher model. */
 export type ModelTier = 'fast' | 'teacher';
 
-/** Gemini 3.x `thinkingLevel`. Never sent together with a thinking budget. */
+/** Gemini `thinkingLevel`, from 3.x on. Never sent together with a thinking budget. */
 export type ThinkingLevel = 'minimal' | 'low' | 'medium' | 'high';
 
 /** A function the model asked to call (A10). `id` must come back on its result. */

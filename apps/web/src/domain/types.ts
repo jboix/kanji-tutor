@@ -347,7 +347,7 @@ export interface Settings {
   apiKey?: string;
   /** Fast model for everyday tasks (A12). */
   modelId: string;
-  /** Teacher model for tool-using tasks (A10, A12); absent means `DEFAULT_TEACHER_MODEL_ID`. */
+  /** Teacher model for tool-using tasks (A10, A12); absent means the fast model. */
   teacherModelId?: string;
   /** BCP-47 language of the UI and of the tutor's prose (N7b, N10); absent means English. */
   uiLanguage?: string;

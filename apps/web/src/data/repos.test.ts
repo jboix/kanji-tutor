@@ -63,6 +63,10 @@ describe('settings repo', () => {
     expect((await repos.settings.get()).modelId).toBe('gemini-3.5-flash-lite');
     await repos.settings.patch({ modelId: 'gemini-2.5-flash' });
     expect((await repos.settings.get()).modelId).toBe('gemini-2.5-flash');
+    await repos.settings.patch({ teacherModelId: 'gemini-4-neon' });
+    expect((await repos.settings.get()).teacherModelId).toBe('gemini-4-neon');
+    await repos.settings.patch({ teacherModelId: '' });
+    expect(await repos.settings.get()).not.toHaveProperty('teacherModelId');
   });
 });
 

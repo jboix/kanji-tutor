@@ -52,7 +52,11 @@ export const settings = {
   fastModel: 'Fast model',
   fastHint: 'Everyday explanations, photos and voice. Test key checks this one.',
   teacherModel: 'Teacher model',
-  teacherHint: 'Explanations that check what you know first. Default {model}.',
+  teacherHint: 'Explanations that check what you know first.',
+  teacherSame: 'Same as the fast model',
+  modelOther: 'Other model…',
+  modelIdOf: '{label}: ID',
+  modelPaid: 'Needs a paid key.',
   priceUnknown: 'Unknown to the cost page: estimates use the Flash-Lite price.',
   price: 'About {input} in and {output} out per million tokens.',
   priceChange:

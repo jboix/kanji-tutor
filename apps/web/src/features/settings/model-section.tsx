@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
-import { MODEL_CHOICES, PRICES, priceFor } from '../../ai/index.ts';
-import { DEFAULT_TEACHER_MODEL_ID, teacherModelOf } from '../../domain/defaults.ts';
+import { MODEL_CHOICES, PAID_ONLY_MODELS, PRICES, priceFor } from '../../ai/index.ts';
+import { teacherModelOf } from '../../domain/defaults.ts';
 import type { Settings } from '../../domain/types.ts';
-import { Chip, ChipRow } from '../../ui/chip.tsx';
 import type { Formats } from '../../ui/i18n/format.ts';
 import { useI18n } from '../../ui/i18n/i18n.tsx';
 import type { Translate } from '../../ui/i18n/types.ts';
+import { modelName } from '../../ui/use-tutor-setup.ts';
 import styles from './settings.module.css';
 import type { PatchSettings } from './use-settings.ts';
 
@@ -37,56 +37,133 @@ export function priceHint(modelId: string, now: number, t: Translate, format: Fo
   });
 }
 
-interface PickerProps {
+interface SelectProps {
   label: string;
+  labelId: string;
   current: string;
-  hint: string;
   now: number;
   onUse: (model: string) => Promise<void>;
 }
 
-function ModelPicker({ label, current, hint, now, onUse }: PickerProps) {
-  const id = useId();
+/** The option that opens a field for an ID the list does not have. */
+const OTHER = 'other';
+
+function OtherModel({ label, current, onUse }: Pick<SelectProps, 'label' | 'current' | 'onUse'>) {
+  const { t } = useI18n();
   const [draft, setDraft] = useState(current);
+  const model = draft.trim();
+  return (
+    <div className={styles.row}>
+      <input
+        className={styles.input}
+        aria-label={t('settings.modelIdOf', { label })}
+        value={draft}
+        spellCheck={false}
+        autoCapitalize="none"
+        autoComplete="off"
+        onChange={(event) => setDraft(event.target.value)}
+      />
+      <button
+        type="button"
+        className={styles.button}
+        disabled={!model || model === current}
+        onClick={() => onUse(model)}
+      >
+        {t('settings.modelUse')}
+      </button>
+    </div>
+  );
+}
+
+function ModelSelect({ label, labelId, current, now, onUse }: SelectProps) {
   const { t, format } = useI18n();
-  const use = async (model: string) => {
-    setDraft(model);
-    await onUse(model);
+  const [other, setOther] = useState(!MODEL_CHOICES.includes(current));
+  const choose = (value: string) => {
+    setOther(value === OTHER);
+    if (value !== OTHER) void onUse(value);
   };
   return (
-    <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
-        {label}
-      </label>
-      <div className={styles.row}>
-        <input
-          id={id}
-          className={styles.input}
-          value={draft}
-          spellCheck={false}
-          autoCapitalize="none"
-          autoComplete="off"
-          onChange={(event) => setDraft(event.target.value)}
-        />
-        <button
-          type="button"
-          className={styles.button}
-          disabled={!draft.trim() || draft.trim() === current}
-          onClick={() => use(draft.trim())}
-        >
-          {t('settings.modelUse')}
-        </button>
-      </div>
-      <ChipRow>
+    <>
+      <select
+        className={styles.select}
+        aria-labelledby={labelId}
+        value={other ? OTHER : current}
+        onChange={(event) => choose(event.target.value)}
+      >
         {MODEL_CHOICES.map((model) => (
-          <Chip key={model} aria-pressed={model === current} onClick={() => use(model)}>
-            {model}
-          </Chip>
+          <option key={model} value={model}>
+            {modelName(model)}
+          </option>
         ))}
-      </ChipRow>
+        <option value={OTHER}>{t('settings.modelOther')}</option>
+      </select>
+      {other && <OtherModel label={label} current={current} onUse={onUse} />}
       <p className={styles.hint}>
-        {hint} {priceHint(current, now, t, format)}
+        {priceHint(current, now, t, format)}
+        {PAID_ONLY_MODELS.includes(current) && ` ${t('settings.modelPaid')}`}
       </p>
+    </>
+  );
+}
+
+interface FieldProps {
+  settings: Settings;
+  onPatch: PatchSettings;
+  now: number;
+}
+
+function FastModel({ settings, onPatch, now }: FieldProps) {
+  const { t } = useI18n();
+  const id = useId();
+  const label = t('settings.fastModel');
+  return (
+    <div className={styles.field}>
+      <p id={id} className={styles.label}>
+        {label}
+      </p>
+      <p className={styles.hint}>{t('settings.fastHint')}</p>
+      <ModelSelect
+        label={label}
+        labelId={id}
+        current={settings.modelId}
+        now={now}
+        onUse={(model) => onPatch({ modelId: model })}
+      />
+    </div>
+  );
+}
+
+/** The teacher follows the fast model until "Same as the fast model" is unchecked. */
+function TeacherModel({ settings, onPatch, now }: FieldProps) {
+  const { t } = useI18n();
+  const id = useId();
+  const label = t('settings.teacherModel');
+  const same = !settings.teacherModelId?.trim();
+  const follow = (on: boolean) => onPatch({ teacherModelId: on ? '' : settings.modelId });
+  return (
+    <div className={styles.field}>
+      <p id={id} className={styles.label}>
+        {label}
+      </p>
+      <p className={styles.hint}>{t('settings.teacherHint')}</p>
+      <label className={styles.choice}>
+        <input
+          type="checkbox"
+          aria-describedby={id}
+          checked={same}
+          onChange={(event) => void follow(event.target.checked)}
+        />
+        {t('settings.teacherSame')}
+      </label>
+      {!same && (
+        <ModelSelect
+          label={label}
+          labelId={id}
+          current={teacherModelOf(settings)}
+          now={now}
+          onUse={(model) => onPatch({ teacherModelId: model })}
+        />
+      )}
     </div>
   );
 }
@@ -97,20 +174,8 @@ export function ModelSection({ settings, onPatch, now = Date.now }: Props) {
   const { t } = useI18n();
   return (
     <section className={styles.section} aria-label={t('settings.models')}>
-      <ModelPicker
-        label={t('settings.fastModel')}
-        current={settings.modelId}
-        hint={t('settings.fastHint')}
-        now={at}
-        onUse={(model) => onPatch({ modelId: model })}
-      />
-      <ModelPicker
-        label={t('settings.teacherModel')}
-        current={teacherModelOf(settings)}
-        hint={t('settings.teacherHint', { model: DEFAULT_TEACHER_MODEL_ID })}
-        now={at}
-        onUse={(model) => onPatch({ teacherModelId: model })}
-      />
+      <FastModel settings={settings} onPatch={onPatch} now={at} />
+      <TeacherModel settings={settings} onPatch={onPatch} now={at} />
     </section>
   );
 }

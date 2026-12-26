@@ -10,11 +10,12 @@ import { tableStore } from './store.ts';
 
 /** Patching the key or the lesson to '' removes it: the field is dropped, not stored (N3, K5). */
 function withoutEmptyText(settings: Settings): Settings {
-  const { apiKey, currentLesson, ...rest } = settings;
+  const { apiKey, currentLesson, teacherModelId, ...rest } = settings;
   return {
     ...rest,
     ...(apiKey ? { apiKey } : {}),
     ...(currentLesson ? { currentLesson } : {}),
+    ...(teacherModelId ? { teacherModelId } : {}),
   };
 }
 

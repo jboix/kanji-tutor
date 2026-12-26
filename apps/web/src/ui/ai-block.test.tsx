@@ -49,6 +49,8 @@ describe('AiBlock', () => {
     expect(modelShortName('gemini-3.5-flash-lite')).toBe('Flash-Lite 3.5');
     expect(modelShortName('gemini-3.1-flash-lite-preview')).toBe('Flash-Lite 3.1');
     expect(modelShortName('gemini-3.8-flash')).toBe('Flash 3.8');
+    expect(modelShortName('gemini-4-carbon')).toBe('Carbon 4');
+    expect(modelShortName('gemini-helium')).toBe('Helium');
     expect(modelShortName('my-model')).toBe('my-model');
   });
 });

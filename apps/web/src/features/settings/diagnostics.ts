@@ -74,7 +74,7 @@ function errorLine(error: LoggedError): string {
 }
 
 function settingsLine(settings: Diagnostics['settings']): string {
-  const teacher = settings.teacherModelId ?? 'default';
+  const teacher = settings.teacherModelId ?? 'same';
   const level = `N${settings.learnerLevel ?? 5}`;
   const packs = [settings.packVersion ?? 'none', ...(settings.packLanguages ?? [])].join(' + ');
   const tutor = `key ${settings.apiKey}, models ${settings.modelId} / ${teacher}`;

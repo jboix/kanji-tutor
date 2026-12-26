@@ -59,11 +59,12 @@ describe('AiSetup, the wizard key step (P6)', () => {
     expect(saved).toEqual([]);
   });
 
-  it('folds the model pickers under Advanced, both on the Flash-Lite default', async () => {
+  it('folds the models under Advanced, the teacher on the fast one until unchecked', async () => {
     renderWithServices(<Harness />);
     expect(screen.queryByText('How to get a key')).toBeNull();
     await userEvent.click(screen.getByText('Advanced: models'));
     expect(screen.getByLabelText('Fast model')).toHaveProperty('value', 'gemini-3.5-flash-lite');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Same as the fast model' }));
     expect(screen.getByLabelText('Teacher model')).toHaveProperty('value', 'gemini-3.5-flash-lite');
   });
 });
