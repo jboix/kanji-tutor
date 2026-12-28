@@ -12,12 +12,12 @@
   },
   "dependencies": {
     "@simplewebauthn/server": "^14.2.1",
-    "hono": "^5.0.3",
-    "nodemailer": "^10.6.7",
+    "hono": "^5.0.4",
+    "nodemailer": "^10.6.10",
     "zod": "^4.6.0"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5",
+    "@types/bun": "^1.5.0",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }
